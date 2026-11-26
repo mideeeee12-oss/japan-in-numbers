@@ -1,0 +1,115 @@
+/* Japan in Numbers — a statistical almanac look: warm white pages, indigo
+   ink, one vermillion accent, tabular figures everywhere. One stylesheet,
+   system type, and a layout that folds down to a phone. */
+
+:root {
+  --paper: #f7f5ef;
+  --panel: #fffef9;
+  --ink: #1c2130;
+  --muted: #666d7d;
+  --line: #ddd8c8;
+  --indigo: #1f2a5a;
+  --indigo-soft: #e6e9f2;
+  --vermillion: #c73e2c;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+h2 { font-family: Georgia, "Times New Roman", serif; font-size: 30px; margin: 0; }
+h3 { font-family: Georgia, serif; font-size: 20px; margin: 0 0 12px; }
+h3.sub { margin-top: 22px; }
+a { color: var(--indigo); }
+.num { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Header */
+.site-head { background: var(--indigo); color: #f2f0e6; border-bottom: 4px solid var(--vermillion); }
+.head-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 12px; color: #f2f0e6; text-decoration: none; }
+.brand-mark { font-size: 30px; color: var(--vermillion); line-height: 1; background: #f2f0e6; border-radius: 50%; width: 38px; height: 38px; display: grid; place-items: center; }
+.brand-text { display: flex; flex-direction: column; }
+.brand-text strong { font-family: Georgia, serif; font-size: 23px; }
+.brand-text small { color: #c6cbdd; font-size: 12.5px; }
+nav { display: flex; gap: 4px; flex-wrap: wrap; }
+nav a { color: #e8eaf2; text-decoration: none; padding: 8px 13px; border-radius: 999px; font-weight: 600; font-size: 15px; }
+nav a:hover { background: rgba(255, 255, 255, 0.15); }
+nav a.on { background: var(--vermillion); color: #fff; }
+
+/* Page furniture */
+main.wrap { padding-top: 26px; padding-bottom: 40px; }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+.asof { color: var(--muted); font-size: 14px; }
+.lede { font-size: 17.5px; color: #39415a; max-width: 74ch; margin: 0 0 18px; }
+.lede-sm { color: #39415a; margin: 0 0 12px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(31, 42, 90, 0.06); }
+.panel p { margin: 0 0 10px; }
+.fineprint { color: var(--muted); font-size: 13.5px; margin: 10px 0 0; }
+.grid-2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
+
+/* Indicator cards */
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--indigo); border-radius: var(--radius); padding: 15px 17px; display: flex; flex-direction: column; gap: 2px; }
+.card-label { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.card strong { font-family: Georgia, serif; font-size: 27px; color: var(--indigo); }
+.card-note { font-size: 13.5px; color: #39415a; }
+.card-src { font-size: 11.5px; color: var(--muted); margin-top: 6px; border-top: 1px dashed var(--line); padding-top: 6px; }
+
+/* Charts */
+.chart { width: 100%; height: auto; }
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+.chart .axis { font-size: 12px; fill: var(--muted); }
+.chart .num-l { text-anchor: end; }
+.chart .num-c { text-anchor: middle; }
+.share-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.share-label { width: 96px; font-size: 14.5px; font-weight: 600; }
+.share-track { flex: 1; background: #eee9da; border-radius: 999px; height: 15px; overflow: hidden; }
+.share-fill { height: 100%; border-radius: 999px; }
+.share-val { font-variant-numeric: tabular-nums; font-size: 14.5px; color: #39415a; white-space: nowrap; }
+.bars { display: flex; align-items: flex-end; gap: 10px; height: 190px; padding: 8px 4px 0; border-bottom: 2px solid var(--line); margin-bottom: 14px; }
+.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 5px; }
+.bar-block { width: 100%; max-width: 74px; border-radius: 6px 6px 0 0; }
+.bar-val { font-weight: 700; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+.bar-yr { font-size: 13px; color: var(--muted); }
+
+/* Tables */
+table.data, table.mini { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.data th, table.data td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+table.data thead th { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); }
+table.mini td { padding: 5px 4px; border-bottom: 1px solid var(--line); }
+button.sort { background: none; border: 0; font: inherit; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--indigo); font-weight: 700; cursor: pointer; padding: 0; }
+button.sort:hover { text-decoration: underline; }
+
+/* Chips */
+.chips { display: inline-flex; background: #eee9da; border-radius: 999px; padding: 3px; gap: 2px; margin-bottom: 14px; }
+.page-head .chips { margin-bottom: 0; }
+.chips button { border: 0; background: transparent; padding: 7px 16px; border-radius: 999px; font: inherit; font-weight: 600; font-size: 14.5px; cursor: pointer; color: var(--ink); }
+.chips button.on { background: var(--indigo); color: #fff; }
+
+/* Footer */
+.site-foot { border-top: 1px solid var(--line); padding: 22px 0 30px; color: var(--muted); font-size: 14.5px; }
+.site-foot p { margin: 4px 0; }
+
+/* Phone */
+@media (max-width: 700px) {
+  h2 { font-size: 25px; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .card strong { font-size: 22px; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .head-in { flex-direction: column; align-items: flex-start; }
+  nav a { padding: 7px 10px; font-size: 14px; }
+  table.data { font-size: 13.5px; }
+  table.data th, table.data td { padding: 7px 6px; }
+  .share-label { width: 76px; font-size: 13px; }
+  .share-val { font-size: 13px; }
+}
